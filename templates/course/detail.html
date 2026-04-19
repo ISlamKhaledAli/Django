@@ -1,0 +1,8 @@
+{% extends 'parent.html' %}
+
+{% block content %}
+<h2>Course Details</h2>
+<p><strong>Name:</strong> {{ course.name }}</p>
+<p><strong>Description:</strong> {{ course.description }}</p>
+<a href="{% url 'course_list' %}">Back to List</a>
+{% endblock %}

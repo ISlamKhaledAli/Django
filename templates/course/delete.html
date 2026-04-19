@@ -1,0 +1,11 @@
+{% extends 'parent.html' %}
+
+{% block content %}
+<h2>Confirm Delete Course</h2>
+<p>Are you sure you want to delete the course "{{ course.name }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+<a href="{% url 'course_list' %}">Cancel</a>
+{% endblock %}

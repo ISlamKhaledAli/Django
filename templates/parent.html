@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITIans</title>
+</head>
+<body>
+    <header>
+        <h1>ITIans Trainee Management System</h1>
+        <nav>
+            <a href="{% url 'trainee_list' %}">Trainee List</a> | 
+            <a href="{% url 'trainee_add' %}">Add New Trainee</a> | 
+            <a href="{% url 'course_list' %}">Course List</a> | 
+            <a href="{% url 'course_add' %}">Add New Course</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
