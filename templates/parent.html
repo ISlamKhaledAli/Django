@@ -1,23 +1,45 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>ITIans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trainee System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header>
-        <h1>ITIans Trainee Management System</h1>
-        <nav>
-            <a href="{% url 'trainee_list' %}">Trainee List</a> | 
-            <a href="{% url 'trainee_add' %}">Add New Trainee</a> | 
-            <a href="{% url 'course_list' %}">Course List</a> | 
-            <a href="{% url 'course_add' %}">Add New Course</a>
-        </nav>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm uppercase tracking-[0.28em] text-sky-600/80">Trainee System</p>
+                <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Learning Operations Hub</h1>
+            </div>
+            <nav class="flex flex-wrap gap-2">
+                <a href="{% url 'trainee_list' %}" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700">All Trainees</a>
+                <a href="{% url 'trainee_add' %}" class="rounded-full border border-sky-500 bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-700 transition hover:bg-sky-500 hover:text-white">Add Trainee</a>
+                <a href="{% url 'course_list' %}" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700">All Courses</a>
+                <a href="{% url 'course_add' %}" class="rounded-full border border-sky-500 bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-700 transition hover:bg-sky-500 hover:text-white">Add Course</a>
+            </nav>
+        </div>
     </header>
-    <hr>
-    <main>
-        {% block content %}
-        {% endblock %}
+
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        {% if messages %}
+        <div class="mb-6 rounded-3xl border border-sky-200 bg-white p-4 text-slate-700 shadow-sm">
+            {% for message in messages %}
+            <p class="text-sm font-medium {% if message.tags == 'success' %}text-emerald-700{% elif message.tags == 'error' %}text-rose-700{% else %}text-sky-700{% endif %}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
     </main>
+
+    <footer class="border-t border-slate-200 bg-white/90 py-6 text-center text-sm text-slate-500">
+        Built with Django and Tailwind CSS for a clean light dashboard.
+    </footer>
 </body>
+
 </html>

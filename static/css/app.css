@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  font-family:
+    "Poppins",
+    "Segoe UI",
+    "Trebuchet MS",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(14, 165, 233, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(59, 130, 246, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+}
+
+body {
+  min-height: 100vh;
+  background-color: transparent;
+  color: #0f172a;
+}
+
+header,
+footer,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.card-action a,
+.card-action button {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-action a:hover,
+.card-action button:hover {
+  transform: translateY(-1px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0369a1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-course {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338ca;
+}
+
+.status-age {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.status-email {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0369a1;
+}

@@ -20,7 +20,7 @@ from django.shortcuts import redirect
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('trainee/', include('trainee.urls')),
+    path('trainees/', include('trainee.urls')),
     path('course/', include('course.urls')),
-    path('', lambda request: redirect('trainee_list_base')),
+    path('', lambda request: redirect('trainee_list')),
 ]
