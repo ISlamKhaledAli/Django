@@ -9,9 +9,12 @@
             <div>
                 <p class="text-sm uppercase tracking-[0.3em] text-sky-600/75">Overview</p>
                 <h2 class="text-3xl font-semibold text-slate-900">Trainee Directory</h2>
-                <p class="mt-2 text-slate-600">Browse all trainees, view details, and manage records with a clean, professional layout.</p>
+                <p class="mt-2 text-slate-600">Browse all trainees, view details, and manage records with a clean,
+                    professional layout.</p>
             </div>
-            <a href="{% url 'trainee_add' %}" class="inline-flex items-center justify-center rounded-full bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">Create New Trainee</a>
+            <a href="{% url 'trainee:trainee_add' %}"
+                class="inline-flex items-center justify-center rounded-full bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">Create
+                New Trainee</a>
         </div>
     </div>
 
@@ -30,13 +33,17 @@
                 <span class="badge status-course">{{ trainee.course }}</span>
             </div>
             <div class="card-action mt-6 flex flex-wrap gap-3">
-                <a href="{% url 'trainee_detail' trainee.pk %}" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700">View</a>
-                <a href="{% url 'trainee_update' trainee.pk %}" class="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm text-emerald-700 transition hover:bg-emerald-500 hover:text-white">Edit</a>
-                <a href="{% url 'trainee_delete' trainee.pk %}" class="rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700 transition hover:bg-rose-500 hover:text-white">Delete</a>
+                <a href="{% url 'trainee:trainee_detail' trainee.pk %}"
+                    class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700">View</a>
+                <a href="{% url 'trainee:trainee_update' trainee.pk %}"
+                    class="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm text-emerald-700 transition hover:bg-emerald-500 hover:text-white">Edit</a>
+                <a href="{% url 'trainee:trainee_delete' trainee.pk %}"
+                    class="rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-700 transition hover:bg-rose-500 hover:text-white">Delete</a>
             </div>
         </article>
         {% empty %}
-        <div class="rounded-[2rem] border border-slate-200 bg-white p-8 text-center text-slate-500 shadow-md shadow-slate-200/70">
+        <div
+            class="rounded-[2rem] border border-slate-200 bg-white p-8 text-center text-slate-500 shadow-md shadow-slate-200/70">
             No trainees found yet. Click "Create New Trainee" to add the first record.
         </div>
         {% endfor %}
